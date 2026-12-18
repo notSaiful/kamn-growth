@@ -14,17 +14,10 @@ export default function Footer() {
           
           {/* Brand Manifesto: 5 Cols */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3.5">
-              <img 
-                src="/assets/kamn-logo-mark.png" 
-                alt="KAMN" 
-                className="h-8 w-auto object-contain filter drop-shadow-xs" 
-              />
-              <span className="text-2xl font-semibold text-[#29251F] tracking-[0.22em]">
-                KAMN
-              </span>
-            </div>
-            
+            <Link to="/" aria-label="KAMN home" className="block w-[206px] aspect-[3.05] overflow-hidden mix-blend-multiply">
+              <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
+            </Link>
+
             <p className="text-sm text-[#29251F]/90 font-normal max-w-md leading-relaxed">
               Stronger businesses create jobs. Jobs create dignity. Wealth creates capacity. We're building KAMN to turn that capacity into something bigger than ourselves.
             </p>

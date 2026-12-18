@@ -44,16 +44,9 @@ export default function Navbar() {
         <div className="editorial-container flex items-center justify-between">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <img 
-              src="/assets/kamn-logo-mark.png" 
-              alt="KAMN" 
-              className="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs" 
-            />
-            <span className={`tracking-[0.22em] font-semibold text-lg sm:text-xl transition-colors duration-300 ${
-              showFloatingParchment ? 'text-[#29251F]' : 'text-[#FAF6EE]'
-            }`}>
-              KAMN
+          <Link to="/" aria-label="KAMN home" className="group shrink-0">
+            <span className={`block overflow-hidden w-[156px] sm:w-[184px] aspect-[3.05] transition-transform duration-300 group-hover:scale-[1.04] ${showFloatingParchment ? 'mix-blend-multiply' : 'bg-[#faf7eb] rounded-sm'}`}>
+              <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
             </span>
           </Link>
 
@@ -155,12 +148,9 @@ export default function Navbar() {
           >
             {/* Top Bar with Close */}
             <div className="flex items-center justify-between border-b border-[#29251F]/10 pb-4 relative z-10">
-              <div className="flex items-center gap-3">
-                <img src="/assets/kamn-logo-mark.png" alt="KAMN" className="h-7 w-auto object-contain" />
-                <span className="tracking-[0.22em] text-xl font-semibold text-[#29251F]">
-                  KAMN
-                </span>
-              </div>
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="KAMN home" className="block w-[166px] aspect-[3.05] overflow-hidden mix-blend-multiply">
+                <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
+              </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#29251F] hover:text-[#B59661] cursor-pointer"
