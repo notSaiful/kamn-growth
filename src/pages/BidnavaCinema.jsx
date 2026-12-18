@@ -50,7 +50,7 @@ export function SignalField({paused}){
     const dx=px-w*mouse.x,dy=py-h*mouse.y,d2=dx*dx+dy*dy;
     const rep=fade*Math.exp(-d2/8500)*.32;
     const alpha=.25+(.45*(depth+1)/2)+p.j*.18;
-    ctx.fillStyle=depth>.28?'rgba(223,232,255,'+alpha+')':'rgba(125,155,255,'+alpha+')';
+    ctx.fillStyle=depth>.28?'rgba(255,222,184,'+alpha+')':'rgba(255,115,60,'+alpha+')';
     ctx.beginPath();ctx.ellipse(px+dx*rep,py+dy*rep,.92+psp*.46, .72+psp*.30,0,0,Math.PI*2);ctx.fill();
    }
    if(!paused&&!reduced)frame=requestAnimationFrame(draw);
@@ -68,12 +68,12 @@ export function CinemaHero({paused}){
  <div className="bn-cinema-backdrop" aria-hidden="true"/>
  <div className="bn-container bn-cinema-grid">
   <div className="bn-cinema-copy"><div className="bn-cinema-kicker"><span className="bn-dot"/> Introducing Bidnava by KAMN</div>
-  <h1><span>Find the bid.</span><span>Leave the<br className="bn-desktop-br"/> <em>paperwork.</em></span></h1>
+  <h1><span>More bids.</span><span>Less <em>busywork.</em></span></h1>
   <p>Discover, prepare and manage tenders with AI.</p>
   <div className="bn-cinema-actions"><a className="bn-btn" href="#reserve">Reserve early access <ArrowRight size={18}/></a><a className="bn-cinema-secondary" href="#workflow"><Play size={15}/> See it work</a></div>
   <small>Free reservation · No payment required</small></div>
   <div className="bn-signal-stage">
-   <SignalField paused={paused}/>
+   <SignalField paused={paused}/><div className="bn-signal-grid" aria-hidden="true"/><div className="bn-signal-top"><span>AGENT WORKSPACE</span><span><i/> DEMO</span></div>
    <div className="bn-signal-card bn-signal-one"><div className="bn-signal-icon"><Search size={19}/></div><div><small>Opportunity found</small><b>Industrial pumps</b><span>GeM · Example notice</span></div><span className="bn-signal-check"><Check size={14}/></span></div>
    <div className="bn-signal-card bn-signal-two"><div className="bn-signal-icon"><ScanLine size={19}/></div><div><small>Eligibility checked</small><b>2 of 3 verified</b><span>One item needs review</span></div></div>
    <div className="bn-signal-card bn-signal-three"><div className="bn-signal-icon"><FileText size={19}/></div><div><small>Bid package</small><b>Draft assembled</b><span>Ready for your review</span></div><span className="bn-signal-check"><Check size={14}/></span></div>
