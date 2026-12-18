@@ -3,28 +3,83 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/services",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/ai-designer",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/voice-designer",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
       "source": "/what-we-do",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/how-it-works",
-      "destination": "/approach",
-      "permanent": true
-    },
-    {
-      "source": "/why-kamn",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/principles",
-      "destination": "/about",
+      "destination": "/products",
       "permanent": true
     },
     {
       "source": "/pricing",
-      "destination": "/partnership",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/partnership",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/begin",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/approach",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/results",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/journal",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/why-kamn",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/principles",
+      "destination": "/mission",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/mission",
       "permanent": true
     }
   ],

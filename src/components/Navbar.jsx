@@ -27,12 +27,9 @@ export default function Navbar() {
   const showFloatingParchment = !isHomePage || isScrolled;
 
   const links = [
+    { label: 'Products', href: '/products' },
+    { label: 'Mission', href: '/mission' },
     { label: 'Bidnava', href: '/bidnava' },
-    { label: 'What We Do', href: '/services' },
-    { label: 'Studio', href: '/studio' },
-    { label: 'How It Works', href: '/approach' },
-    { label: 'Why KAMN', href: '/about' },
-    { label: 'Insights', href: '/journal' },
   ];
 
   return (
@@ -105,14 +102,14 @@ export default function Navbar() {
             </button>
 
             <Link
-              to="/begin"
+              to="/bidnava#reserve"
               className={`px-5 sm:px-6 py-2.5 rounded-sm text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 border ${
                 showFloatingParchment
                   ? 'bg-[#29251F] text-[#FAF6EE] border-[#29251F] hover:bg-[#363428] shadow-xs hover:shadow-sm'
                   : 'bg-[#FAF6EE] text-[#29251F] border-[#FAF6EE] hover:bg-[#E8D7BC]'
               }`}
             >
-              Book a Growth Review
+              Early access
             </Link>
           </div>
 
@@ -210,14 +207,14 @@ export default function Navbar() {
             {/* Bottom CTA */}
             <div className="pt-4 border-t border-[#29251F]/10 relative z-10">
               <Link
-                to="/begin"
+                to="/bidnava#reserve"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full min-h-[48px] flex items-center justify-center py-4 bg-[#29251F] text-[#FAF6EE] text-center font-semibold text-xs tracking-[0.2em] uppercase rounded-sm shadow-md cursor-pointer"
               >
-                Book a Growth Review
+                Early access
               </Link>
               <p className="mt-4 text-center text-xs text-[#6C6255] font-normal">
-                Quietly handled behind your business.
+                Build what matters.
               </p>
             </div>
 

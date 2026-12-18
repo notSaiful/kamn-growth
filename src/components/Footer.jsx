@@ -34,57 +34,9 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Navigation Links: 3 Cols */}
-          {/* Navigation Links: 3 Cols */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">
-              Navigation
-            </h4>
-            <ul className="space-y-3 text-sm text-[#29251F]/80">
-              <li><Link to="/services" className="hover:text-[#B59661] transition-colors">What We Do</Link></li>
-              <li><Link to="/studio" className="hover:text-[#B59661] text-[#29251F] font-medium transition-colors">AI Studio &amp; Designer</Link></li>
-              <li><Link to="/approach" className="hover:text-[#B59661] transition-colors">How It Works</Link></li>
-              <li><Link to="/about" className="hover:text-[#B59661] transition-colors">Why KAMN</Link></li>
-              <li><Link to="/results" className="hover:text-[#B59661] transition-colors">Founding Note</Link></li>
-              <li><Link to="/journal" className="hover:text-[#B59661] transition-colors">Insights</Link></li>
-            </ul>
-          </div>
-
-          {/* Disciplines: 2 Cols */}
-          <div className="md:col-span-2">
-            <h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">
-              Disciplines
-            </h4>
-            <ul className="space-y-3 text-xs text-[#6C6255]">
-              <li><Link to="/services/growth" className="hover:text-[#29251F] transition-colors">Growth</Link></li>
-              <li><Link to="/services/procurement" className="hover:text-[#29251F] transition-colors">Procurement</Link></li>
-              <li><Link to="/services/operations" className="hover:text-[#29251F] transition-colors">Operations</Link></li>
-              <li><Link to="/services/ai-systems" className="hover:text-[#29251F] transition-colors">AI Systems</Link></li>
-              <li><Link to="/studio" className="hover:text-[#B59661] text-[#68694C] font-semibold transition-colors">KAMN Studio</Link></li>
-              <li><Link to="/partnership" className="hover:text-[#29251F] transition-colors">Partnership</Link></li>
-            </ul>
-          </div>
-
-          {/* Intake Portal: 2 Cols */}
-          <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">
-              Engagement
-            </h4>
-            <p className="text-xs text-[#6C6255] font-normal leading-relaxed">
-              Engagements begin by confidential review.
-            </p>
-            <div className="pt-1">
-              <Link
-                to="/studio"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#68694C] hover:text-[#B59661] transition-colors"
-              >
-                <span>Launch KAMN Studio &rarr;</span>
-              </Link>
-            </div>
-          </div>
-
+          <div className="md:col-span-3"><h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">KAMN</h4><ul className="space-y-3 text-sm"><li><Link to="/mission">Mission</Link></li><li><Link to="/products">Products</Link></li></ul></div>
+          <div className="md:col-span-4"><h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">Active venture</h4><Link to="/bidnava" className="font-semibold">Bidnava ↗</Link><p className="text-sm mt-3 text-[#6C6255]">AI tender management. In development.</p></div>
         </div>
-
         {/* Massive Zenith Architectural Brand Typography */}
         <div className="py-12 border-b border-[#29251F]/10 select-none overflow-hidden relative">
           <div 
@@ -107,7 +59,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} KAMN. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy" className="hover:text-[#29251F] transition-colors">Privacy</Link>
-            <Link to="/terms" className="hover:text-[#29251F] transition-colors">Terms of Engagement</Link>
+            <Link to="/terms" className="hover:text-[#29251F] transition-colors">Terms</Link>
           </div>
         </div>
 
