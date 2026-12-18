@@ -24,6 +24,7 @@ import TermsPage from './pages/TermsPage';
 import StudioPage from './pages/StudioPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SeoHead from './components/SeoHead';
+import BidnavaPage from './pages/BidnavaPage';
 
 // Auto-scroll to top on route change
 function ScrollToTop() {
@@ -37,6 +38,8 @@ function ScrollToTop() {
 }
 
 export function AppContent() {
+  const { pathname } = useLocation();
+  if (pathname.replace(/\/$/, "") === "/bidnava") return <BidnavaPage />;
   return (
     <div className="min-h-screen relative text-[#29251F] selection:bg-[#DECDB6] selection:text-[#29251F] flex flex-col justify-between overflow-x-hidden">
       

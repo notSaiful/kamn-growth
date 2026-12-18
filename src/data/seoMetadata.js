@@ -8,6 +8,15 @@ export const LOGO_URL = `${SITE_URL}/assets/kamn-logo-mark.png`;
 export const HERO_POSTER_URL = `${SITE_URL}/assets/hero-poster.jpg`;
 
 export const SEO_ROUTES = [
+  {
+    path: '/bidnava',
+    title: 'Bidnava by KAMN | AI Tender Management',
+    description: 'Discover, prepare and manage tenders with AI. Explore the Bidnava product concept and reserve early access at no cost.',
+    canonical: `${SITE_URL}/bidnava`,
+    ogType: 'website',
+    schema: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Bidnava by KAMN', url: `${SITE_URL}/bidnava`, description: 'Upcoming AI tender management product.' }
+  },
+
   // 1. Homepage
   {
     path: '/',

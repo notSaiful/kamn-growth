@@ -27,6 +27,7 @@ export default function Navbar() {
   const showFloatingParchment = !isHomePage || isScrolled;
 
   const links = [
+    { label: 'Bidnava', href: '/bidnava' },
     { label: 'What We Do', href: '/services' },
     { label: 'Studio', href: '/studio' },
     { label: 'How It Works', href: '/approach' },
