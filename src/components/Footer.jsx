@@ -14,8 +14,8 @@ export default function Footer() {
           
           {/* Brand Manifesto: 5 Cols */}
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" aria-label="KAMN home" className="block w-[206px] aspect-[3.05] overflow-hidden mix-blend-multiply">
-              <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
+            <Link to="/" aria-label="KAMN home" className="block w-[206px] aspect-[3.05] overflow-hidden">
+              <img src="/assets/kamn-gold-transparent.svg" alt="KAMN" className="block w-full h-full object-contain object-center" />
             </Link>
 
             <p className="text-sm text-[#29251F]/90 font-normal max-w-md leading-relaxed">

@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://kamn-growth.vercel.app';
 export const SITE_NAME = 'KAMN';
-export const LOGO_URL = SITE_URL + '/assets/kamn-gold-lockup.jpg';
+export const LOGO_URL = SITE_URL + '/assets/kamn-gold-transparent.svg';
 export const HERO_POSTER_URL = SITE_URL + '/assets/hero-poster.jpg';
 const organization = {'@type':'Organization','@id':SITE_URL+'/#organization',name:SITE_NAME,url:SITE_URL,logo:LOGO_URL,description:'Technology institution building useful AI products through ethical enterprise and pursuing scientific advancement, education and humanitarian service.'};
 const page = (path,title,description) => ({path,title,description,canonical:SITE_URL+path,ogType:'website',schema:{'@context':'https://schema.org','@type':'WebPage',name:title,url:SITE_URL+path,description,publisher:organization}});

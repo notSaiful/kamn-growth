@@ -45,8 +45,8 @@ export default function Navbar() {
           
           {/* Logo */}
           <Link to="/" aria-label="KAMN home" className="group shrink-0">
-            <span className={`block overflow-hidden w-[156px] sm:w-[184px] aspect-[3.05] transition-transform duration-300 group-hover:scale-[1.04] ${showFloatingParchment ? 'mix-blend-multiply' : 'bg-[#faf7eb] rounded-sm'}`}>
-              <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
+            <span className={`block overflow-hidden w-[156px] sm:w-[184px] aspect-[3.05] transition-transform duration-300 group-hover:scale-[1.04]`}>
+              <img src="/assets/kamn-gold-transparent.svg" alt="KAMN" className="block w-full h-full object-contain object-center" />
             </span>
           </Link>
 
@@ -148,8 +148,8 @@ export default function Navbar() {
           >
             {/* Top Bar with Close */}
             <div className="flex items-center justify-between border-b border-[#29251F]/10 pb-4 relative z-10">
-              <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="KAMN home" className="block w-[166px] aspect-[3.05] overflow-hidden mix-blend-multiply">
-                <img src="/assets/kamn-gold-lockup.jpg" alt="KAMN" className="block w-full h-full object-cover object-center" />
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="KAMN home" className="block w-[166px] aspect-[3.05] overflow-hidden">
+                <img src="/assets/kamn-gold-transparent.svg" alt="KAMN" className="block w-full h-full object-contain object-center" />
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
