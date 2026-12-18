@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {ArrowDown,ArrowRight,Check,ChevronRight,FileText,Search,ShieldCheck,ScanLine,Pause,Play,LockKeyhole,CheckCircle2,Sparkles,Calculator,FolderCheck} from 'lucide-react';
+import {ArrowDown,ArrowRight,Check,FileText,Search,ShieldCheck,ScanLine,Pause,Play,LockKeyhole,CheckCircle2,Sparkles,Calculator,FolderCheck} from 'lucide-react';
 
 const stories=[
  {title:'Find your next opportunity.',short:'Discover',detail:'Relevant bids, not endless search.',icon:Search,query:'Find industrial pump tenders in India.',logs:['Reading example tender notices','Matching product categories','Ranking by business fit'],rows:[['Industrial pumps','GeM · Example tender','₹24.8 lakh'],['Water supply equipment','CPPP · Example tender','₹18.2 lakh'],['Motor assemblies','IREPS · Example tender','₹12.5 lakh']]},
@@ -18,13 +18,19 @@ export function SignalField({paused}){
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const count=window.innerWidth<650?1050:2500;
   // Stable golden-angle samples on a folded, flowing ribbon.
-  const pts=Array.from({length:count},(_,i)=>({a:i*2.39996323,z:1-2*(i+.5)/count,r: Math.sqrt(1-Math.pow(1-2*(i+.5)/count,2)),j:Math.sin(i*79.32)*.5+.5}));
+  const outline=[[-.63,-.9,.22,-.9],[.22,-.9,.63,-.49],[.63,-.49,.63,.9],[.63,.9,-.63,.9],[-.63,.9,-.63,-.9],[.22,-.9,.22,-.49],[.22,-.49,.63,-.49],[-.40,-.16,.37,-.16],[-.40,.11,.37,.11],[-.40,.38,.20,.38]];
+  const check=[[-.58,.03,-.15,.48],[-.15,.48,.68,-.46]];
+  const rng=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+  const target=(segments,i,thick)=>{const lengths=segments.map(s=>Math.hypot(s[2]-s[0],s[3]-s[1])),sum=lengths.reduce((a,b)=>a+b,0);let d=rng(i+23)*sum,k=0;while(k<lengths.length-1&&d>lengths[k]){d-=lengths[k++]}const s=segments[k],u=d/lengths[k],j=(rng(i*3+16)-.5)*thick;return [s[0]+(s[2]-s[0])*u+j,s[1]+(s[3]-s[1])*u+(rng(i*3+19)-.5)*thick]};
+  const pts=Array.from({length:count},(_,i)=>({a:i*2.39996323,z:1-2*(i+.5)/count,r:Math.sqrt(1-Math.pow(1-2*(i+.5)/count,2)),j:rng(i+3),doc:target(outline,i,.05),check:target(check,i,.18)}));
+  const ease=x=>{const a=Math.max(0,Math.min(1,x));return a*a*(3-2*a)};
+  let origin=null;
   const resize=()=>{const b=el.getBoundingClientRect();w=b.width;h=b.height;const dpi=Math.min(window.devicePixelRatio||1,1.7);c.width=w*dpi;c.height=h*dpi;ctx.setTransform(dpi,0,0,dpi,0,0);if(paused||reduced)draw(0)};
   const mousemove=e=>{const b=el.getBoundingClientRect();mouse={x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height,live:true}};
   const leave=()=>{mouse.live=false};
   const draw=(ms)=>{
    if(!vis)return;
-   const t=(paused||reduced)?0:ms*.00032;fade+=(Number(mouse.live)-fade)*.035;
+   if(origin===null)origin=ms;const elapsed=(paused||reduced)?0:(ms-origin)/1000;const t=elapsed*.32;const cycle=elapsed%15;const docMix=ease((cycle-3)/1.6)*(1-ease((cycle-8)/1.5));const checkMix=ease((cycle-8)/1.5)*(1-ease((cycle-13)/2));fade+=(Number(mouse.live)-fade)*.035;
    ctx.clearRect(0,0,w,h);
    const cx=w*.55,cy=h*.48,R=Math.min(w*.43,h*.43),theta=t*.57+.25+fade*(mouse.x-.5)*.45,phi=-.29+fade*(mouse.y-.5)*.4;
    const ca=Math.cos(theta),sa=Math.sin(theta),cp=Math.cos(phi),sp=Math.sin(phi);
@@ -36,12 +42,16 @@ export function SignalField({paused}){
     x*=fold;y*=.82;z*=fold;
     const xx=x*ca+z*sa,zz=z*ca-x*sa;
     const yy=y*cp-zz*sp,depth=y*sp+zz*cp;
-    const psp=1.12/(1.7-depth*.38),px=cx+xx*R*psp,py=cy+yy*R*psp;
+    const psp=1.12/(1.7-depth*.38);
+    const x0=xx*psp,y0=yy*psp;
+    const wobble=Math.sin(p.a+t*3)*.018;
+    const px=cx+R*(x0*(1-docMix-checkMix)+p.doc[0]*docMix+p.check[0]*checkMix+wobble);
+    const py=cy+R*(y0*(1-docMix-checkMix)+p.doc[1]*docMix+p.check[1]*checkMix+wobble);
     const dx=px-w*mouse.x,dy=py-h*mouse.y,d2=dx*dx+dy*dy;
     const rep=fade*Math.exp(-d2/8500)*.32;
-    const alpha=.15+(.52*(depth+1)/2)+p.j*.14;
+    const alpha=.25+(.45*(depth+1)/2)+p.j*.18;
     ctx.fillStyle=depth>.28?'rgba(223,232,255,'+alpha+')':'rgba(125,155,255,'+alpha+')';
-    ctx.beginPath();ctx.ellipse(px+dx*rep,py+dy*rep,.75+psp*.42, .60+psp*.28,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(px+dx*rep,py+dy*rep,.92+psp*.46, .72+psp*.30,0,0,Math.PI*2);ctx.fill();
    }
    if(!paused&&!reduced)frame=requestAnimationFrame(draw);
   };
