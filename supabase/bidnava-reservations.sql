@@ -14,6 +14,6 @@ create table if not exists public.bidnava_reservations (
   unique(email,company)
 );
 alter table public.bidnava_reservations enable row level security;
-revoke all on public.bidnava_reservations from anon, authenticated;
+revoke all on public.bidnava_reservations from PUBLIC, anon, authenticated;
 -- Server service role only; no public read/write policies.
 grant select,insert,update on public.bidnava_reservations to service_role;

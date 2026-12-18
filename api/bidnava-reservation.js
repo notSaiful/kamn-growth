@@ -15,8 +15,8 @@ export default async function handler(req,res){
   try{input=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid request.'});}
   const payload=validateReservation(input);
   if(!payload) return res.status(400).json({error:'Please complete all required fields and consent.'});
-  const url=process.env.SUPABASE_URL||process.env.VITE_SUPABASE_URL;
-  const key=process.env.SUPABASE_SERVICE_ROLE_KEY||process.env.SUPABASE_SECRET_KEY;
+  const url=process.env.BIDNAVA_SUPABASE_URL;
+  const key=process.env.BIDNAVA_SUPABASE_SECRET_KEY;
   if(!url||!key)return res.status(503).json({error:'Early access registration is not yet connected. Please check back later.'});
   try{
     const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
