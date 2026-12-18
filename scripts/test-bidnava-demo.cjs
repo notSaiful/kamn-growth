@@ -1,0 +1,25 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/bidnava-demo.html'),'utf8').split('<script>')[1].split('</script>')[0];
+const nodes={};const node=id=>nodes[id]??=({value:'',checked:false,classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelector(){return null},focus(){},click(){},innerHTML:'',textContent:''});
+const storage={};
+const context=vm.createContext({console,Date,Math,Blob,URL,Number,JSON,localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},window:{},document:{getElementById:node,addEventListener(){},querySelector:()=>node('voice'),createElement:()=>node('link')},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}});
+vm.runInContext(source,context);const run=s=>vm.runInContext(s,context);
+(async()=>{
+assert.match(node('feed').innerHTML,/What can I do/);
+run('sample()');assert.equal(run('state.docs.length'),3);assert.equal(run('shortlist().length'),3);
+run('discover()');assert.match(node('feed').innerHTML,/Railway station housekeeping/);assert.match(node('feed').innerHTML,/Missing: ISO certification/);
+await run("prepare('municipal')");assert.equal(run("state.bids.municipal"),undefined);
+await run("prepare('rail')");assert.equal(run("state.bids.rail.status"),'draft');assert.equal(run("total(tenders[0])"),3000000);assert.equal(run("state.bids.rail.price"),3650000);
+run("setPrice('rail',3500000)");assert.equal(run("state.bids.rail.price"),3500000);
+run("setPrice('rail',-1)");assert.equal(run("state.bids.rail.price"),3500000);
+run("submit('rail')");assert.equal(run("state.bids.rail.status"),'draft');
+node('verified').checked=true;run("submit('rail')");assert.equal(run("state.bids.rail.status"),'draft');
+run("state.connection.IREPS=true; submit('rail')");assert.equal(run("state.bids.rail.status"),'submitted');assert.match(node('feed').innerHTML,/Simulated bid submitted/);
+run("setPrice('rail',1)");assert.equal(run("state.bids.rail.price"),3500000);
+run("track()");assert.match(node('feed').innerHTML,/Awaiting evaluation/);
+await run("ingest([{name:'ISO-certification.txt',size:20,text:async()=> 'ISO certification sample'}])");assert.equal(run('missing(tenders[2]).length'),0);
+await run("ingest([{name:'ISO-certification.txt',size:20,text:async()=> 'ISO certification sample'}])");assert.equal(run('state.docs.length'),4);
+assert.match(storage['bidnava-demo-v3'],/DEMO-/);
+run("reset(); onboard(); message('Housekeeping'); message('Nagpur'); message('15 lakh'); message('1 crore')");assert.equal(run("state.stage"),'ready');assert.equal(run("shortlist().length"),1);
+console.log('PASS: welcome, sample memory, matching, missing-evidence gate, preparation, pricing, authorization, receipt, tracking, deduplication, persistence, onboarding, location filter.');
+})().catch(e=>{console.error(e);process.exitCode=1});
