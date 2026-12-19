@@ -29,7 +29,7 @@ export function ProductFeature(){
         </div>
         <div className="bg-[#171e19] text-[#dce7d9] p-5 sm:p-10 flex flex-col justify-center min-h-[340px]">
           <div className="border border-[#546057] rounded-lg p-5 sm:p-6 shadow-2xl bg-[#212b23]">
-            <div className="flex justify-between gap-3 items-center border-b border-[#546057] pb-4 text-xs"><b className="text-lg text-[#c7e3bd]">bidnava.</b><span>Illustrative workspace</span></div>
+            <div className="flex justify-between gap-3 items-center border-b border-[#546057] pb-4 text-xs"><b className="text-lg text-[#c7e3bd]">Bidnava.</b><span>Illustrative workspace</span></div>
             <div className="mt-5 mb-4"><div className="text-xs text-[#a5afa5] uppercase tracking-wider">Tender pipeline</div><h4 className="text-2xl mt-1 font-semibold text-white">From discovery to review.</h4></div>
             {[[Search,'Opportunity discovered','GeM · Industrial supplies'],[FileCheck,'Eligibility checked','Documents matched'],[ShieldCheck,'Bid ready for review','Your final approval']].map(([Icon,title,detail])=><div key={title} className="flex items-center gap-3 border-t border-[#546057] py-4"><Icon size={21} className="text-[#b7d6a9] shrink-0"/><div className="flex-1"><div className="text-sm text-white">{title}</div><small className="text-[#a5afa5]">{detail}</small></div><CheckCircle2 size={16} className="text-[#b7d6a9]"/></div>)}
             <p className="text-[11px] text-[#a5afa5] mt-3">Simulated workflow · No live tender submission</p>
