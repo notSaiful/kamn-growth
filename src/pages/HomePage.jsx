@@ -21,18 +21,18 @@ export function ProductFeature(){
       <motion.article {...fade} className="grid md:grid-cols-[.9fr_1.1fr] bg-[#FAF6EE]/90 border border-[#29251F]/15 overflow-hidden rounded-sm">
         <div className="p-8 sm:p-12 flex flex-col justify-center items-start gap-5">
           <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#68694C]"><span className="h-2 w-2 bg-[#68694C] rounded-full"/> In development · India first</span>
-          <h3 className="font-semibold text-4xl sm:text-5xl tracking-tight">Bidnava<span className="text-[#68694C]">.</span></h3>
+          <img src="/assets/bidnava-gold-lockup-v1.webp" alt="Bidnava" className="w-64 max-w-full h-auto"/>
           <p className="text-xl leading-snug">More opportunities.<br/>Less paperwork.</p>
           <p className="text-sm text-[#6C6255] leading-relaxed">An AI workspace for businesses that discover, prepare and manage tenders. From relevant opportunities to a reviewed bid package.</p>
           <Link to="/bidnava" className="inline-flex items-center gap-3 bg-[#29251F] text-[#FAF6EE] px-6 py-4 text-xs font-semibold uppercase tracking-wider hover:bg-[#68694C] transition-colors">Explore Bidnava <ArrowUpRight size={16}/></Link>
           <small className="text-[#6C6255]">Interactive concept · Free early-access reservation</small>
         </div>
-        <div className="bg-[#171e19] text-[#dce7d9] p-5 sm:p-10 flex flex-col justify-center min-h-[340px]">
-          <div className="border border-[#546057] rounded-lg p-5 sm:p-6 shadow-2xl bg-[#212b23]">
-            <div className="flex justify-between gap-3 items-center border-b border-[#546057] pb-4 text-xs"><b className="text-lg text-[#c7e3bd]">Bidnava.</b><span>Illustrative workspace</span></div>
-            <div className="mt-5 mb-4"><div className="text-xs text-[#a5afa5] uppercase tracking-wider">Tender pipeline</div><h4 className="text-2xl mt-1 font-semibold text-white">From discovery to review.</h4></div>
-            {[[Search,'Opportunity discovered','GeM · Industrial supplies'],[FileCheck,'Eligibility checked','Documents matched'],[ShieldCheck,'Bid ready for review','Your final approval']].map(([Icon,title,detail])=><div key={title} className="flex items-center gap-3 border-t border-[#546057] py-4"><Icon size={21} className="text-[#b7d6a9] shrink-0"/><div className="flex-1"><div className="text-sm text-white">{title}</div><small className="text-[#a5afa5]">{detail}</small></div><CheckCircle2 size={16} className="text-[#b7d6a9]"/></div>)}
-            <p className="text-[11px] text-[#a5afa5] mt-3">Simulated workflow · No live tender submission</p>
+        <div className="bg-[#191919] text-[#f1eee7] p-5 sm:p-10 flex flex-col justify-center min-h-[340px]">
+          <div className="border border-[#403d39] rounded-lg p-5 sm:p-6 shadow-2xl bg-[#252525]">
+            <div className="flex justify-between gap-3 items-center border-b border-[#403d39] pb-4 text-xs"><img src="/assets/bidnava-gold-lockup-v1.webp" alt="Bidnava" className="w-28 h-auto"/><span>Illustrative workspace</span></div>
+            <div className="mt-5 mb-4"><div className="text-xs text-[#b5b0a7] uppercase tracking-wider">Tender pipeline</div><h4 className="text-2xl mt-1 font-semibold text-white">From discovery to review.</h4></div>
+            {[[Search,'Opportunity discovered','GeM · Industrial supplies'],[FileCheck,'Eligibility checked','Documents matched'],[ShieldCheck,'Bid ready for review','Your final approval']].map(([Icon,title,detail])=><div key={title} className="flex items-center gap-3 border-t border-[#403d39] py-4"><Icon size={21} className="text-[#d6b780] shrink-0"/><div className="flex-1"><div className="text-sm text-white">{title}</div><small className="text-[#b5b0a7]">{detail}</small></div><CheckCircle2 size={16} className="text-[#d6b780]"/></div>)}
+            <p className="text-[11px] text-[#b5b0a7] mt-3">Simulated workflow · No live tender submission</p>
           </div>
         </div>
       </motion.article>

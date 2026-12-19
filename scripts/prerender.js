@@ -96,6 +96,11 @@ async function runPrerender() {
         );
       }
 
+      if (route.image) {
+        pageHtml = pageHtml.replace(/<meta property="og:image"[^>]*>/i, `<meta property="og:image" content="${route.image}" />`);
+        pageHtml = pageHtml.replace(/<meta name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${route.image}" />`);
+      }
+      if (route.themeColor) pageHtml = pageHtml.replace(/<meta name="theme-color"[^>]*>/i, `<meta name="theme-color" content="${route.themeColor}" />`);
       // Replace Twitter metadata
       pageHtml = pageHtml.replace(
         /<meta name="twitter:title"[\s\S]*?>/i,

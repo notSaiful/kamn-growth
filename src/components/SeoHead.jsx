@@ -44,6 +44,12 @@ export default function SeoHead() {
       setMeta('name', 'twitter:title', seo.title);
     }
 
+    if (seo.image) {
+      setMeta('property','og:image',seo.image);
+      setMeta('name','twitter:image',seo.image);
+    }
+    if (seo.themeColor) setMeta('name','theme-color',seo.themeColor);
+    
     // 4. Canonical Link
     if (seo.canonical) {
       let canonicalLink = document.querySelector('link[rel="canonical"]');
