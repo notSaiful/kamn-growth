@@ -5,3 +5,8 @@
 
 @font-face{font-family:Manrope;src:url(/fonts/Manrope.ttf) format("truetype");font-weight:200 800;font-style:normal;font-display:swap}
 .nv-page,.nv-page *,.nv-page *::before,.nv-page *::after{font-family:Manrope,sans-serif!important}.nv-page{font-optical-sizing:auto}.nv-page h1,.nv-page h2{letter-spacing:-.055em;font-weight:700}.nv-page p{line-height:1.6}.nv-brand{font-weight:800}.nv-page button,.nv-page a{font-weight:650}
+/* The site-wide typography rule is an important declaration in @layer base.
+   Match its cascade layer and increase specificity only for Bidnava. */
+@layer base {
+  .nv-page,.nv-page *,.nv-page *::before,.nv-page *::after { font-family:Manrope,sans-serif!important; }
+}
