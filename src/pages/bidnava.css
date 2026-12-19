@@ -135,3 +135,31 @@ html:has(.nv-page),body:has(.nv-page){background:#191919;color-scheme:dark}
 .nv-page .nv-provider-strip>span:nth-child(3){font-weight:700;letter-spacing:.04em}
 .nv-page .nv-flow-step small{font-weight:500}
 @media(max-width:620px){.nv-page .nv-hero{padding-top:50px;gap:30px}.nv-page .nv-hero-copy h1{font-size:clamp(40px,10vw,62px)}.nv-page .nv-preview-top .nv-concept{display:none}}
+
+/* Flat neutral charcoal. Gold is a deliberate accent, never ambient light. */
+html:has(.nv-page),body:has(.nv-page){background:#181818}
+.nv-page{--paper:#181818;--ink:#f0f0f0;--muted:#b3b3b3;--line:#383838;background:#181818}
+.nv-page .nv-hero{background:#181818}
+.nv-hero::before,.nv-preview::before{display:none}
+.nv-nav{background:#222222f2;border-color:#3b3b3b;box-shadow:0 12px 35px #00000025}
+.nv-page .nv-kicker span{box-shadow:none}
+.nv-preview{background:#202020;border-color:#404040;box-shadow:0 28px 70px #00000050}
+.nv-app-sidebar,.nv-app-context{background:#202020;border-color:#383838}
+.nv-app-main{background:#181818}
+.nv-app-sidebar small,.nv-preview-top .nv-concept{color:#adadad}
+.nv-app-new,.nv-preview-top,.nv-app-context hr{border-color:#383838}
+.nv-preview-tabs button:hover,.nv-preview-tabs button[aria-pressed=true],.nv-tab-selected{background:#303030}
+.nv-user-message{background:#2d2d2d;border-color:#3d3d3d}
+.nv-preview-compose{background:#303030;border-color:#414141}
+.nv-page .nv-secondary{background:#272727;border-color:#404040}
+.nv-page .nv-secondary:hover{background:#333333;border-color:#666666}
+.nv-provider-strip>span{color:#c9c9c9}
+.nv-provider-strip>span:hover{color:var(--gold)}
+.nv-flow-stage{background:#222222}
+.nv-flow-visual{background:#1c1c1c;border-color:#414141;box-shadow:0 20px 45px #0000004d}
+.nv-control,.nv-reserve{background:#181818}
+.nv-control-visual,.nv-calculator,.nv-plan,.nv-page .bn-form,.nv-feature{background:#232323;border-color:#3d3d3d;box-shadow:0 15px 40px #00000020}
+.nv-page .bn-form input:not([type=checkbox]),.nv-page .bn-form select{background:#1c1c1c;border-color:#444444}
+.nv-feature-visual :is(.nv-match-icon,.nv-file){background:#2a2a2a;border-color:#414141}
+.nv-flow-step .nv-flow-index,.nv-flow-step>svg{color:#a8a8a8}
+.nv-flow-step.active .nv-flow-index,.nv-flow-step.active>svg{color:var(--gold)}
