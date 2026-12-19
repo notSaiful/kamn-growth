@@ -163,3 +163,24 @@ html:has(.nv-page),body:has(.nv-page){background:#181818}
 .nv-feature-visual :is(.nv-match-icon,.nv-file){background:#2a2a2a;border-color:#414141}
 .nv-flow-step .nv-flow-index,.nv-flow-step>svg{color:#a8a8a8}
 .nv-flow-step.active .nv-flow-index,.nv-flow-step.active>svg{color:var(--gold)}
+
+/* On touch screens, keep the hero dashboard stationary and prevent form focus zoom. */
+@media(max-width:900px){
+ .nv-hero-product>div{transform:none!important;will-change:auto!important}
+ .nv-hero-product{perspective:none;min-width:0}
+ .nv-page .bn-form input:not([type=checkbox]),.nv-page .bn-form select,.nv-page textarea{font-size:16px!important}
+ .nv-preview-body{min-height:340px}
+ .nv-conversation{min-height:276px}
+}
+@media(max-width:620px){
+ .nv-preview{min-height:431px}
+ .nv-conversation{min-height:285px}
+ .nv-preview-body{min-height:380px}
+ .nv-page .nv-actions{min-width:0}
+}
+@media(max-width:760px){
+ .nv-preview{min-height:0}
+ .nv-preview-body{height:400px;min-height:400px;flex:0 0 400px}
+ .nv-conversation{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ .nv-preview-compose{flex:none}
+}
