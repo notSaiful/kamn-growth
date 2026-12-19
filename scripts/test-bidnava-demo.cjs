@@ -30,6 +30,12 @@ await run("ingest([{name:'ISO-certification.txt',size:20,text:async()=> 'ISO cer
 assert.match(storage['bidnava-demo-v3'],/DEMO-/);
 await run("workspacePrepare('municipal')");assert.equal(run("state.bids.municipal.status"),'draft');assert.ok(run("stageIds('price').includes('municipal')"));assert.ok(!run("stageIds('prepare').includes('municipal')"));
 assert.match(storage['bidnava-demo-v3'],/discovered/);
+run("showView('price'); askTender('municipal')");assert.equal(run('threadId'),'municipal');assert.match(node('feed').innerHTML,/What would you like to review or change/);assert.doesNotMatch(node('feed').innerHTML,/Sample bid submitted/);
+run("message('Use Udyam registration certificate instead of registration certificate')");assert.match(node('feed').innerHTML,/don’t have that indexed sample document/);
+await run("ingest([{name:'Udyam-registration.txt',size:30,text:async()=> 'Udyam registration sample'}])");
+run("message('Use Udyam registration certificate instead of registration certificate')");assert.equal(run("state.bids.municipal.documentOverrides.Registration"),'Udyam-registration.txt');assert.ok(run("bidDocuments('municipal').some(d=>d.name==='Udyam-registration.txt')"));assert.ok(!run("bidDocuments('municipal').some(d=>d.name==='Business-registration.txt')"));
+run("returnStage('municipal')");assert.equal(run('view'),'price');assert.equal(run('threadId'),null);assert.match(node('workspace').innerHTML,/<table/);assert.doesNotMatch(node('workspace').innerHTML,/Updated this bid to use/);
+run("showView('chat')");assert.doesNotMatch(node('feed').innerHTML,/Updated this bid to use/);
 run("reset(); onboard(); message('Housekeeping'); message('Nagpur'); message('15 lakh'); message('1 crore')");assert.equal(run("state.stage"),'ready');assert.equal(run("shortlist().length"),1);
 console.log('PASS: welcome, sample memory, matching, missing-evidence gate, preparation, pricing, authorization, receipt, tracking, deduplication, persistence, onboarding, location filter.');
 })().catch(e=>{console.error(e);process.exitCode=1});
