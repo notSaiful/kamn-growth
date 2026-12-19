@@ -36,6 +36,12 @@ await run("ingest([{name:'Udyam-registration.txt',size:30,text:async()=> 'Udyam 
 run("message('Use Udyam registration certificate instead of registration certificate')");assert.equal(run("state.bids.municipal.documentOverrides.Registration"),'Udyam-registration.txt');assert.ok(run("bidDocuments('municipal').some(d=>d.name==='Udyam-registration.txt')"));assert.ok(!run("bidDocuments('municipal').some(d=>d.name==='Business-registration.txt')"));
 run("returnStage('municipal')");assert.equal(run('view'),'price');assert.equal(run('threadId'),null);assert.match(node('workspace').innerHTML,/<table/);assert.doesNotMatch(node('workspace').innerHTML,/Updated this bid to use/);
 run("showView('chat')");assert.doesNotMatch(node('feed').innerHTML,/Updated this bid to use/);
+run("showView('documents')");assert.match(node('workspace').innerHTML,/<h1>Documents<\/h1>/);assert.match(node('workspace').innerHTML,/Udyam-registration.txt/);assert.match(node('workspace').innerHTML,/Financial records/);assert.doesNotMatch(node('workspace').innerHTML,/data-action="upload"|data-action="docremove|Updated this bid to use/);
+run("showView('chat'); message('Add documents')");assert.match(node('feed').innerHTML,/Choose sample files/);
+run("message('Remove Udyam-registration.txt')");assert.match(node('modal').innerHTML,/Remove Udyam-registration.txt/);assert.ok(run("state.docs.some(d=>d.name==='Udyam-registration.txt')"));
+run("removeDocument(state.docs.findIndex(d=>d.name==='Udyam-registration.txt'))");assert.ok(!run("state.docs.some(d=>d.name==='Udyam-registration.txt')"));assert.equal(run("state.bids.municipal.documentOverrides.Registration"),undefined);
+run("removeDocument(state.docs.findIndex(d=>d.name==='ISO-certification.txt'))");assert.equal(run("state.bids.municipal.status"),'blocked');assert.ok(run("stageIds('prepare').includes('municipal')"));
+run("showView('documents')");assert.doesNotMatch(node('workspace').innerHTML,/Udyam-registration.txt|ISO-certification.txt/);
 run("reset(); onboard(); message('Housekeeping'); message('Nagpur'); message('15 lakh'); message('1 crore')");assert.equal(run("state.stage"),'ready');assert.equal(run("shortlist().length"),1);
 console.log('PASS: welcome, sample memory, matching, missing-evidence gate, preparation, pricing, authorization, receipt, tracking, deduplication, persistence, onboarding, location filter.');
 })().catch(e=>{console.error(e);process.exitCode=1});
