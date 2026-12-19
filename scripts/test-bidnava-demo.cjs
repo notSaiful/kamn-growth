@@ -5,11 +5,14 @@ const storage={};
 const context=vm.createContext({console,Date,Math,Blob,URL,Number,JSON,localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},window:{},document:{getElementById:node,addEventListener(){},querySelector:()=>node('voice'),createElement:()=>node('link')},requestAnimationFrame:f=>f(),setTimeout:f=>{f();return 1},clearTimeout(){}});
 vm.runInContext(source,context);const run=s=>vm.runInContext(s,context);
 (async()=>{
-assert.match(node('feed').innerHTML,/What can I do/);
-run('sample()');assert.equal(run('state.docs.length'),3);assert.equal(run('shortlist().length'),3);
+assert.match(node('feed').innerHTML,/How can I help\?/);
+assert.doesNotMatch(node('feed').innerHTML,/starter|ready-made business/);
+run("quick('discover')");assert.match(node('feed').innerHTML,/What does your business do/);
+run('reset(); sample()');assert.equal(run('state.docs.length'),3);assert.equal(run('shortlist().length'),3);
 run('discover()');assert.match(node('feed').innerHTML,/Railway station housekeeping/);assert.match(node('feed').innerHTML,/Missing: ISO certification/);
 await run("prepare('municipal')");assert.equal(run("state.bids.municipal"),undefined);
 await run("prepare('rail')");assert.equal(run("state.bids.rail.status"),'draft');assert.equal(run("total(tenders[0])"),3000000);assert.equal(run("state.bids.rail.price"),3650000);
+run("quick('price')");assert.match(node('feed').innerHTML,/Suggested bid/);
 run("setPrice('rail',3500000)");assert.equal(run("state.bids.rail.price"),3500000);
 run("setPrice('rail',-1)");assert.equal(run("state.bids.rail.price"),3500000);
 run("submit('rail')");assert.equal(run("state.bids.rail.status"),'draft');
