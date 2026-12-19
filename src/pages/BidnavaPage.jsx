@@ -15,7 +15,7 @@ const fmt=n=>n.toLocaleString('en-IN');
 
 
 function Mark(){return <span className="nv-mark" aria-hidden="true"><i/><i/><i/></span>}
-function Brand(){return <span className="nv-brand"><Mark/>bidnava<span>.</span></span>}
+function Brand(){return <span className="nv-brand"><Mark/>Bidnava<span>.</span></span>}
 function KamnLink({to,children,...props}){return import.meta.env.VITE_BIDNAVA_STANDALONE?<a href={'https://kamn-growth.vercel.app'+to} {...props}>{children}</a>:<Link to={to} {...props}>{children}</Link>}
 const scenes=[{label:'Discover',prompt:'Find tenders for my housekeeping business.',reply:'I found three matching opportunities.',Icon:Search},{label:'Prepare',prompt:'Prepare the railway housekeeping bid.',reply:'I’m assembling your documents and application.',Icon:Folder},{label:'Price',prompt:'What price should we bid?',reply:'Here’s an illustrative commercial estimate.',Icon:Calculator},{label:'Track',prompt:'Keep an eye on new opportunities.',reply:'I’ll surface matches and ask when you need to act.',Icon:Bell}];
 const timings={duration:.28,ease:[.2,0,.38,.9]};
