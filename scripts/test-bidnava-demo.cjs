@@ -43,5 +43,16 @@ run("removeDocument(state.docs.findIndex(d=>d.name==='Udyam-registration.txt'))"
 run("removeDocument(state.docs.findIndex(d=>d.name==='ISO-certification.txt'))");assert.equal(run("state.bids.municipal.status"),'blocked');assert.ok(run("stageIds('prepare').includes('municipal')"));
 run("showView('documents')");assert.doesNotMatch(node('workspace').innerHTML,/Udyam-registration.txt|ISO-certification.txt/);
 run("reset(); onboard(); message('Housekeeping'); message('Nagpur'); message('15 lakh'); message('1 crore')");assert.equal(run("state.stage"),'ready');assert.equal(run("shortlist().length"),1);
+run("reset(); sample(); discover(); showView('discover')");
+assert.match(node('workspace').innerHTML,/Provide station cleaning, waste handling and supervision for 12 months/);
+assert.match(node('workspace').innerHTML,/https:\/\/www\.ireps\.gov\.in\//);
+assert.match(node('workspace').innerHTML,/https:\/\/bidplus\.gem\.gov\.in\/all-bids/);
+assert.match(node('workspace').innerHTML,/https:\/\/eprocure\.gov\.in\/eprocure\/app/);
+run("workDetail('municipal')");
+assert.match(node('modal').innerHTML,/Still needed: ISO certification/);
+assert.match(node('modal').innerHTML,/Simulated AI summary/);
+assert.match(node('modal').innerHTML,/No live notice or exact tender URL/);
+assert.match(node('modal').innerHTML,/workspaceprepare:municipal/);
+console.log('PASS: inline summaries, expanded brief, missing evidence, official source links, prototype disclosure.');
 console.log('PASS: welcome, sample memory, matching, missing-evidence gate, preparation, pricing, authorization, receipt, tracking, deduplication, persistence, onboarding, location filter.');
 })().catch(e=>{console.error(e);process.exitCode=1});
