@@ -1,11 +1,11 @@
-export const SITE_URL = 'https://kamn-growth.vercel.app';
+export const SITE_URL = 'https://kamn.in';
 export const SITE_NAME = 'KAMN';
 export const LOGO_URL = SITE_URL + '/assets/kamn-social-hd.png';
 export const HERO_POSTER_URL = SITE_URL + '/assets/hero-poster.jpg';
-const organization = {'@type':'Organization','@id':SITE_URL+'/#organization',name:SITE_NAME,url:SITE_URL,logo:LOGO_URL,description:'Technology institution building useful AI products through ethical enterprise and pursuing scientific advancement, education and humanitarian service.'};
+const organization = {'@type':'Organization','@id':SITE_URL+'/#organization',name:SITE_NAME,url:SITE_URL,logo:LOGO_URL,description:'KAMN builds AI to help businesses grow and aims to reinvest in education, science and humanitarian work.'};
 const page = (path,title,description) => ({path,title,description,canonical:SITE_URL+path,ogType:'website',image:SITE_URL+(path==='/bidnava'?'/assets/bidnava-social-v1.jpg':'/assets/kamn-social-hd.png'),themeColor:path==='/bidnava'?'#181818':'#f5f0e8',schema:{'@context':'https://schema.org','@type':'WebPage',name:title,url:SITE_URL+path,description,publisher:organization}});
 export const SEO_ROUTES=[
-  {...page('/','KAMN | Technology with purpose','KAMN builds intelligent technology to create lasting economic capability, advance knowledge and serve humanity. Discover our first venture, Bidnava.'),schema:{'@context':'https://schema.org','@graph':[organization,{'@type':'WebSite',name:SITE_NAME,url:SITE_URL,publisher:{'@id':organization['@id']}}]}},
+  {...page('/','KAMN | Technology with purpose','KAMN builds AI to help businesses grow. Discover Bidnava, our first product, and our mission to serve humanity.'),schema:{'@context':'https://schema.org','@graph':[organization,{'@type':'WebSite',name:SITE_NAME,url:SITE_URL,publisher:{'@id':organization['@id']}}]}},
   page('/mission','Our Mission | KAMN','KAMN’s long-term vision: ethical enterprise, scientific capability, education, justice and humanitarian service.'),
   page('/products','Products | KAMN','Explore Bidnava, KAMN’s first active venture: an AI tender management workspace currently in development.'),
   page('/bidnava','Bidnava | AI Tender Management for Indian Businesses','Discover relevant government tenders, check eligibility, prepare bid drafts and manage deadlines with AI. Explore Bidnava by KAMN and reserve early access for free.'),

@@ -27,7 +27,6 @@ export default function Navbar() {
   const showFloatingParchment = !isHomePage || isScrolled;
 
   const links = [
-    { label: 'Products', href: '/products' },
     { label: 'Mission', href: '/mission' },
     { label: 'Bidnava', href: '/bidnava' },
   ];
@@ -102,7 +101,7 @@ export default function Navbar() {
                   : 'bg-[#FAF6EE] text-[#29251F] border-[#FAF6EE] hover:bg-[#E8D7BC]'
               }`}
             >
-              Early access
+              Get early access
             </Link>
           </div>
 
@@ -201,7 +200,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full min-h-[48px] flex items-center justify-center py-4 bg-[#29251F] text-[#FAF6EE] text-center font-semibold text-xs tracking-[0.2em] uppercase rounded-sm shadow-md cursor-pointer"
               >
-                Early access
+                Get early access
               </Link>
               <p className="mt-4 text-center text-xs text-[#6C6255] font-normal">
                 Build what matters.

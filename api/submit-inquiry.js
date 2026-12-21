@@ -1,26 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
 import { sendEnquiryNotification } from './_notifier.js';
 
-const SUPABASE_URL = 
-  process.env.SUPABASE_URL || 
-  process.env.VITE_SUPABASE_URL || 
-  'https://tzhzdkkydyjmsdwoyfad.supabase.co';
-
 function getSupabaseClient() {
-  const key = 
-    process.env.SUPABASE_SECRET_KEY || 
-    process.env.SUPABASE_SERVICE_ROLE_KEY || 
-    process.env.VITE_SUPABASE_ANON_KEY || 
-    process.env.SUPABASE_ANON_KEY || 
-    process.env.VITE_SUPABASE_PUBLISHABLE_KEY || 
-    'sb_publishable_4dHsOXufZIpxMPir2SCAUw_kivHkPGH';
-
-  return createClient(SUPABASE_URL, key, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('Inquiry database not configured');
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 export default async function handler(req, res) {
@@ -42,7 +27,7 @@ export default async function handler(req, res) {
     // Honeypot spam defense
     if (body.hp_company_website || body.honeypot || body._bot_check) {
       console.warn('Honeypot trap triggered by spambot.');
-      return res.status(200).json({ success: true, message: 'Inquiry received.' });
+      return res.status(400).json({ error: 'Please check the form and try again.' });
     }
 
     const name = (body.name || body.fullName || '').trim();
@@ -80,7 +65,7 @@ export default async function handler(req, res) {
       },
     };
 
-    // 1. Supabase database ingestion
+    // Do not acknowledge an inquiry until it has been stored.
     let dbRecord = null;
     try {
       const supabase = getSupabaseClient();
@@ -98,7 +83,9 @@ export default async function handler(req, res) {
       console.error('Supabase inquiry exception:', dbErr);
     }
 
-    // 2. Email notification to saiful@ug30.mesaschool.co
+    if (!dbRecord) return res.status(503).json({ error: 'We could not save your inquiry. Please try again.' });
+
+    // Optional email notification; the database is the source of truth.
     let notificationResults = null;
     try {
       notificationResults = await sendEnquiryNotification({
@@ -116,15 +103,12 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
-      message: 'Consultation inquiry registered and dispatched.',
-      record: dbRecord,
-      notification: notificationResults,
+      message: 'Your inquiry has been recorded.'
     });
   } catch (err) {
     console.error('Inquiry submission exception:', err);
     return res.status(500).json({
       error: 'Internal server error while processing inquiry.',
-      details: err.message,
     });
   }
 }
