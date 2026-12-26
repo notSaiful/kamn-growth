@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Volume2, VolumeX } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { KhatamStar } from './SazoArch';
-import { useAudio } from '../context/AudioContext';
 
 export default function Navbar() {
-  const { isPlaying, toggleAudio } = useAudio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -74,24 +71,9 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Desktop Primary CTA & Sound Toggle */}
+          {/* Desktop Primary CTA */}
           <div className="hidden md:flex items-center gap-3.5">
-            <button
-              onClick={toggleAudio}
-              className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full transition-colors duration-200 cursor-pointer ${
-                showFloatingParchment
-                  ? 'text-[#29251F] hover:text-[#B59661]'
-                  : 'text-[#FAF6EE] hover:text-[#B59661]'
-              }`}
-              aria-label={isPlaying ? "Mute audio" : "Play audio"}
-              title={isPlaying ? "Mute audio" : "Play audio"}
-            >
-              {isPlaying ? (
-                <Volume2 className="w-5 h-5" />
-              ) : (
-                <VolumeX className="w-5 h-5 opacity-75" />
-              )}
-            </button>
+            
 
             <Link
               to="/bidnava#reserve"
@@ -105,21 +87,9 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Actions: Audio Toggle & Menu Toggle */}
+          {/* Mobile Menu Toggle */}
           <div className="flex md:hidden items-center gap-1">
-            <button
-              onClick={toggleAudio}
-              className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xs transition-colors cursor-pointer ${
-                showFloatingParchment ? 'text-[#29251F]' : 'text-[#FAF6EE]'
-              }`}
-              aria-label={isPlaying ? "Mute audio" : "Play audio"}
-            >
-              {isPlaying ? (
-                <Volume2 className="w-5 h-5 text-[#B59661]" />
-              ) : (
-                <VolumeX className="w-5 h-5 opacity-70" />
-              )}
-            </button>
+            
 
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -177,20 +147,6 @@ export default function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-            </div>
-
-            {/* Mobile Sound Control Row */}
-            <div className="py-4 border-t border-[#29251F]/10 flex items-center justify-between">
-              <span className="text-xs uppercase tracking-[0.2em] font-medium text-[#6C6255]">
-                Ambient Audio
-              </span>
-              <button
-                onClick={toggleAudio}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#29251F] hover:text-[#B59661] cursor-pointer"
-                aria-label={isPlaying ? "Mute audio" : "Play audio"}
-              >
-                {isPlaying ? <Volume2 className="w-5 h-5 text-[#B59661]" /> : <VolumeX className="w-5 h-5 text-[#6C6255]" />}
-              </button>
             </div>
 
             {/* Bottom CTA */}

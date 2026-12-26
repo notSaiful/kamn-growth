@@ -16,11 +16,10 @@ export default function NotFoundPage() {
 
           <div className="space-y-4">
             <span className="text-xs uppercase tracking-[0.3em] text-[#68694C] font-semibold">
-              404 · Unmapped Path
+              404 · Page not found
             </span>
             <h1 className="text-4xl sm:text-5xl font-semibold text-[#29251F] uppercase leading-tight tracking-tight">
-              YOU TOOK<br />
-              <span className="font-normal text-[#68694C]">A QUIET TURN.</span>
+              This page could not be found.
             </h1>
           </div>
 
@@ -32,6 +31,7 @@ export default function NotFoundPage() {
               <ArrowLeft className="w-4 h-4" />
               <span>Return Home</span>
             </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-4 text-sm font-semibold"><Link to="/bidnava">Explore Bidnava</Link><a href="/bidnava-demo">Try the prototype</a><Link to="/bidnava#reserve">Reserve early access</Link></div>
           </div>
 
         </div>

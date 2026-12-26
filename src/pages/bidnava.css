@@ -198,3 +198,14 @@ html:has(.nv-page),body:has(.nv-page){background:#181818}
 @media(prefers-reduced-motion:reduce){.nv-page *, .nv-page *::before,.nv-page *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.nv-page .nv-hero-product>div{transform:none!important}}
 .nv-page main#top{scroll-margin-top:105px}.nv-story-content{display:grid}.nv-story-content>div{grid-area:1/1;min-width:0}.nv-story-content>div[style*="opacity: 0"]{pointer-events:none}
 @media(min-width:901px){.nv-story{padding-bottom:150px}}
+
+/* Reservation and footer accessibility */
+.nv-page #demo,.nv-page #reserve,.nv-page #faq,.nv-page #pricing,.nv-page #workflow{scroll-margin-top:105px}
+.nv-page .nv-footer{color:#c9c5bd;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.nv-footer-identity{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:420px;min-width:0}
+.nv-footer-identity span{font-size:13px;line-height:1.5}
+.nv-page .nv-footer .nv-footer-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.nv-footer a{color:#f1eee7!important;text-underline-offset:4px}
+.nv-footer a:hover{text-decoration:underline}
+.nv-page .nv-reserve-inner>div>p{margin:12px 0 20px;color:var(--muted);max-width:32ch}
+@media(max-width:620px){.nv-page .nv-footer{flex-direction:column;align-items:flex-start}.nv-page .nv-footer .nv-footer-links{justify-content:flex-start}.nv-page #demo,.nv-page #reserve,.nv-page #faq,.nv-page #pricing,.nv-page #workflow{scroll-margin-top:85px}}

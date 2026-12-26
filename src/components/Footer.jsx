@@ -27,7 +27,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3"><h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">KAMN</h4><ul className="space-y-3 text-sm"><li><Link to="/mission">Mission</Link></li><li><Link to="/products">Products</Link></li><li><a href="mailto:contact@kamn.in" className="hover:text-[#29251F]">Contact us</a></li></ul></div>
+          <div className="md:col-span-3"><h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">KAMN</h4><ul className="space-y-3 text-sm"><li><Link to="/mission">Mission</Link></li><li><Link to="/products">Products</Link></li><li><a href="mailto:contact@kamn.in" className="hover:text-[#29251F]">contact@kamn.in</a></li><li>Founder: Mohammad Saiful Haque</li><li>India</li></ul></div>
           <div className="md:col-span-4"><h4 className="text-xs uppercase tracking-[0.25em] font-semibold text-[#29251F] mb-6">Active venture</h4><Link to="/bidnava" className="font-semibold">Bidnava ↗</Link><p className="text-sm mt-3 text-[#6C6255]">AI for finding and preparing tenders. In development.</p></div>
         </div>
         {/* Massive Zenith Architectural Brand Typography */}

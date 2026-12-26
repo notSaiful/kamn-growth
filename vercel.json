@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/bidnava/demo",
+      "destination": "/bidnava-demo",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/products",
       "permanent": true

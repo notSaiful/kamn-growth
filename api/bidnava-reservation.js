@@ -4,9 +4,9 @@ export function validateReservation(input){
   if(!input||typeof input!=='object'||Array.isArray(input)) return null;
   const clean=(v,max)=>typeof v==='string'?v.trim().slice(0,max):'';
   const name=clean(input.name,100),company=clean(input.company,140),email=clean(input.email,254).toLowerCase();
-  const role=clean(input.role,50),volume=clean(input.volume,20),plan=clean(input.plan,20);
-  if(name.length<2||company.length<2||!/^\S+@\S+\.\S+$/.test(email)||!['Owner / Director','Tender manager','Procurement / Sales','Other'].includes(role)||!['1–5','6–15','16–50','50+'].includes(volume)||!['4999','9999','unsure'].includes(plan)||input.intent!=='yes'||input.consent!=='yes'||input.website_check) return null;
-  return {name,company,email,role,monthly_bids:volume,indicative_plan:plan,nonbinding_intent:true,contact_consent:true,consent_at:new Date().toISOString(),consent_version:'2026-12-17-v1'};
+  const role=clean(input.role,50)||'Not provided',volume=clean(input.volume,20)||'Not provided',plan=clean(input.plan,20);
+  if(name.length<2||company.length<2||!/^\S+@\S+\.\S+$/.test(email)||!['Owner / Director','Tender manager','Procurement / Sales','Other','Not provided'].includes(role)||!['1–5','6–15','16–50','50+','Not provided'].includes(volume)||!['4999','9999','unsure'].includes(plan)||input.intent!=='yes'||input.consent!=='yes'||input.website_check) return null;
+  return {name,company,email,role,monthly_bids:volume,indicative_plan:plan,nonbinding_intent:true,contact_consent:true,consent_at:new Date().toISOString(),consent_version:input.role&&input.volume?'2026-12-17-v1':'2026-12-26-v2'};
 }
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');

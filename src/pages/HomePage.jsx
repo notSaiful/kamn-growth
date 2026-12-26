@@ -25,7 +25,7 @@ export function ProductFeature(){
           <p className="text-xl leading-snug">More opportunities.<br/>Less paperwork.</p>
           <p className="text-sm text-[#6C6255] leading-relaxed">Find the right tenders, prepare the paperwork and track your bids with AI.</p>
           <Link to="/bidnava" className="inline-flex items-center gap-3 bg-[#29251F] text-[#FAF6EE] px-6 py-4 text-xs font-semibold uppercase tracking-wider hover:bg-[#68694C] transition-colors">Explore Bidnava <ArrowUpRight size={16}/></Link>
-          <small className="text-[#6C6255]">Try the demo · Free early access</small>
+          <small className="text-[#6C6255]">Try the demo · Free reservation</small>
         </div>
         <div className="bg-[#191919] text-[#f1eee7] p-5 sm:p-10 flex flex-col justify-center min-h-[340px]">
           <div className="border border-[#403d39] rounded-lg p-5 sm:p-6 shadow-2xl bg-[#252525]">
@@ -50,8 +50,8 @@ export default function HomePage(){
       </div>
       <motion.div initial={reduced?false:{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:1}} className="editorial-container relative z-10 pt-32 pb-16 text-[#FAF6EE]">
         <div className="inline-flex items-center gap-3 mb-7 text-xs font-semibold tracking-[.27em] uppercase"><KhatamStar className="w-4 h-4 text-[#d7bd89]"/> KAMN <KhatamStar className="w-4 h-4 text-[#d7bd89]"/></div>
-        <h1 className="text-[clamp(2.8rem,7.2vw,6.4rem)] font-semibold tracking-tight leading-[1.06]">Technology for business.<br/><span className="text-[#E8D7BC]">Progress for people.</span></h1>
-        <p className="mt-7 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed text-[#FAF6EE]/95">We build AI that helps businesses grow, so we can invest in education, science and humanitarian work.</p>
+        <h1 className="text-[clamp(2.8rem,7.2vw,6.4rem)] font-semibold tracking-tight leading-[1.06]">AI for Indian businesses.<br/><span className="text-[#E8D7BC]">Progress for people.</span></h1>
+        <p className="mt-7 text-base sm:text-xl max-w-2xl mx-auto leading-relaxed text-[#FAF6EE]/95">Our first product, Bidnava, helps businesses find tenders, prepare bids and track applications. We aim to turn business growth into lasting human progress.</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3"><Link to="/bidnava" className="inline-flex gap-3 items-center bg-[#FAF6EE] text-[#29251F] px-7 py-4 font-semibold text-xs uppercase tracking-wider hover:bg-[#E8D7BC]">Meet Bidnava <ArrowUpRight size={17}/></Link><Link to="/mission" className="inline-flex gap-3 items-center border border-[#FAF6EE]/60 text-[#FAF6EE] px-7 py-4 font-semibold text-xs uppercase tracking-wider hover:bg-white/10">Our mission <ArrowRight size={17}/></Link></div>
       </motion.div>
     </section>
