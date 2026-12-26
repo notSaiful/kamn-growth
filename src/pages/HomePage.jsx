@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2, FileCheck, Search, ShieldCheck } from 'lucide-react';
+import LoopingBackgroundVideo from '../components/LoopingBackgroundVideo';
 import { KhatamStar } from '../components/SazoArch';
 
 export const principles = [
@@ -45,7 +46,7 @@ export default function HomePage(){
   return <div className="overflow-x-hidden">
     <section className="relative min-h-[100svh] flex items-center justify-center text-center overflow-hidden bg-[#29251F]">
       <div className="absolute inset-0">
-        {reduced ? <img src="/assets/hero-poster.jpg" alt="" className="w-full h-full object-cover"/> : <video autoPlay muted loop playsInline poster="/assets/hero-poster.jpg" aria-hidden="true" className="w-full h-full object-cover"><source src="/assets/hero-cinematic.mp4" type="video/mp4"/></video>}
+        <LoopingBackgroundVideo poster="/assets/hero-poster.jpg" sources={["/assets/hero-cinematic.mp4"]} className="w-full h-full object-cover"/>
         <div className="absolute inset-0 bg-gradient-to-b from-[#211c17]/65 via-[#29251F]/45 to-[#211c17]/80"/>
       </div>
       <motion.div initial={reduced?false:{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:1}} className="editorial-container relative z-10 pt-32 pb-16 text-[#FAF6EE]">

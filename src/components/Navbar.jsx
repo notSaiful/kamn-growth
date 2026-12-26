@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Volume2, VolumeX } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { useAudio } from '../context/AudioContext';
+
 export default function Navbar() {
+  const {isPlaying, toggleAudio} = useAudio();
+  const soundControl = (light) => <button type="button" onClick={toggleAudio} aria-pressed={isPlaying} aria-label={isPlaying ? 'Mute ambient audio' : 'Play ambient audio'} title={isPlaying ? 'Mute ambient audio' : 'Play ambient audio'} className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${light?'text-[#FAF6EE]':'text-[#29251F]'}`}>{isPlaying?<Volume2 size={20}/>:<VolumeX size={20}/>}</button>;
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -73,6 +77,7 @@ export default function Navbar() {
 
           {/* Desktop Primary CTA */}
           <div className="hidden md:flex items-center gap-3.5">
+            {soundControl(!showFloatingParchment)}
             
 
             <Link
@@ -89,6 +94,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <div className="flex md:hidden items-center gap-1">
+            {soundControl(!showFloatingParchment)}
             
 
             <button
@@ -149,6 +155,7 @@ export default function Navbar() {
               ))}
             </div>
 
+            <div className="flex items-center justify-between border-t border-[#29251F]/10 py-3"><span className="text-sm">Ambient audio</span>{soundControl(false)}</div>
             {/* Bottom CTA */}
             <div className="pt-4 border-t border-[#29251F]/10 relative z-10">
               <Link

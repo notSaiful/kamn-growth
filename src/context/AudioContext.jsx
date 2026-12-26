@@ -5,71 +5,55 @@ const AudioContext = createContext(null);
 export function AudioProvider({ children }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
-  const fadeIntervalRef = useRef(null);
+  const wantsAudio = useRef(false);
+  const requestId = useRef(0);
 
-  // Clean up any interval on unmount
   useEffect(() => {
+    const audio = audioRef.current;
     return () => {
-      if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
+      wantsAudio.current = false;
+      requestId.current++;
+      if (audio) { audio.muted = true; audio.pause(); }
     };
   }, []);
-
-  const fadeIn = (audio, targetVol = 0.75, duration = 600) => {
-    if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
-    audio.volume = 0;
-    const step = targetVol / (duration / 30);
-    fadeIntervalRef.current = setInterval(() => {
-      if (audio.volume + step >= targetVol) {
-        audio.volume = targetVol;
-        clearInterval(fadeIntervalRef.current);
-      } else {
-        audio.volume += step;
-      }
-    }, 30);
-  };
-
-  const fadeOut = (audio, duration = 400) => {
-    if (fadeIntervalRef.current) clearInterval(fadeIntervalRef.current);
-    const startVol = audio.volume;
-    const step = startVol / (duration / 30);
-    fadeIntervalRef.current = setInterval(() => {
-      if (audio.volume - step <= 0.05) {
-        audio.volume = 0;
-        audio.pause();
-        clearInterval(fadeIntervalRef.current);
-      } else {
-        audio.volume -= step;
-      }
-    }, 30);
-  };
 
   const toggleAudio = () => {
     const audio = audioRef.current;
     if (!audio) return;
-
-    if (isPlaying) {
-      fadeOut(audio);
+    const id = ++requestId.current;
+    if (wantsAudio.current || !audio.paused) {
+      wantsAudio.current = false;
+      // Pause and mute immediately, including on iOS where volume writes may be ignored.
+      audio.muted = true;
+      audio.pause();
       setIsPlaying(false);
-    } else {
-      audio.play().then(() => {
-        fadeIn(audio);
-        setIsPlaying(true);
-      }).catch((err) => {
-        console.warn('Audio play prevented by browser policy:', err);
-      });
+      return;
     }
+    wantsAudio.current = true;
+    audio.muted = false;
+    audio.volume = 0.75;
+    audio.play().then(() => {
+      if (id !== requestId.current) return;
+      if (!wantsAudio.current) { audio.muted = true; audio.pause(); return; }
+      setIsPlaying(!audio.paused);
+    }).catch(() => {
+      if (id !== requestId.current) return;
+      wantsAudio.current = false;
+      audio.muted = true;
+      setIsPlaying(false);
+    });
   };
 
   return (
     <AudioContext.Provider value={{ isPlaying, toggleAudio }}>
-      {/* Universal Hidden Persistent Audio Element */}
-      <audio
-        ref={audioRef}
-        loop
-        playsInline
-        preload="auto"
-        className="hidden"
-      >
+      <audio ref={audioRef} loop playsInline preload="none" className="hidden"
+        onPlay={() => {
+          const audio = audioRef.current;
+          if (!wantsAudio.current && audio) { audio.muted = true; audio.pause(); return; }
+          setIsPlaying(true);
+        }}
+        onPause={() => { if (audioRef.current?.paused) { wantsAudio.current = false; setIsPlaying(false); } }}
+        onError={() => { wantsAudio.current = false; setIsPlaying(false); }}>
         <source src="/assets/videoplayback-19.mp4" type="audio/mp4" />
         <source src="/assets/ambient-audio.m4a" type="audio/mp4" />
         <source src="/assets/ambient-audio.mp4" type="audio/mp4" />
@@ -81,8 +65,6 @@ export function AudioProvider({ children }) {
 
 export function useAudio() {
   const context = useContext(AudioContext);
-  if (!context) {
-    throw new Error('useAudio must be used within an AudioProvider');
-  }
+  if (!context) throw new Error('useAudio must be used within an AudioProvider');
   return context;
 }
