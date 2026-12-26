@@ -35,5 +35,5 @@ Allow: /
 Disallow: /api/
 
 # 4. Sitemap & AI Search Reference Declarations
-Sitemap: https://kamn-growth.vercel.app/sitemap.xml
-# AI Documentation: https://kamn-growth.vercel.app/llms.txt
+Sitemap: https://kamn.in/sitemap.xml
+# AI Documentation: https://kamn.in/llms.txt

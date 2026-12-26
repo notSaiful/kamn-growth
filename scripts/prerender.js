@@ -154,7 +154,7 @@ async function runPrerender() {
     notFoundPage = notFoundPage.replace(/<title>[\s\S]*?<\/title>/i, '<title>Page Not Found (404) | KAMN</title>');
     notFoundPage = notFoundPage.replace(/<meta name="description"[\s\S]*?>/i, '<meta name="description" content="The requested page could not be found. Return to KAMN homepage." />');
     notFoundPage = notFoundPage.replace(/<meta name="robots"[\s\S]*?>/i, '<meta name="robots" content="noindex, follow" />');
-    notFoundPage = notFoundPage.replace(/<link rel="canonical"[\s\S]*?>/i, '<link rel="canonical" href="https://kamn-growth.vercel.app/404" />');
+    notFoundPage = notFoundPage.replace(/<link rel="canonical"[\s\S]*?>/i, '<link rel="canonical" href="https://kamn.in/404" />');
     
     fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundPage, 'utf8');
     console.log('  ✓ Prerendered: 404.html');
