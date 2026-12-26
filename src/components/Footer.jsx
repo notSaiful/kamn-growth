@@ -19,11 +19,11 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-[#29251F]/90 font-normal max-w-md leading-relaxed">
-              We build AI to help businesses grow and aim to reinvest in work that benefits humanity.
+              Building practical AI for businesses and working toward lasting human progress.
             </p>
 
             <p className="text-xs text-[#68694C] font-normal leading-relaxed pt-1">
-              We serve people and businesses without discrimination.
+              Open to people and businesses of every background.
             </p>
           </div>
 
